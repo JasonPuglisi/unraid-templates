@@ -8,6 +8,7 @@
   <Support>https://github.com/JasonPuglisi/e-note-ion/issues</Support>
   <Project>https://github.com/JasonPuglisi/e-note-ion</Project>
   <Overview>E•NOTE•ION is a cron-based content scheduler for Vestaboard split-flap displays. Supports both the Note (3×15) and Flagship (6×22). Content is defined in JSON files and displayed on a schedule with priority queueing. Ships with bundled contrib content (opt-in via config.toml) and supports personal content via a host-mounted directory.</Overview>
+  <Requires>Before installing, create config.toml as a file on the host. Copy https://github.com/JasonPuglisi/e-note-ion/blob/main/config.example.toml and fill in your settings. If Unraid already created an empty folder named config.toml, delete the empty folder first.</Requires>
   <Category>HomeAutomation</Category>
   <TemplateURL>https://raw.githubusercontent.com/JasonPuglisi/unraid-templates/main/e-note-ion.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/JasonPuglisi/e-note-ion/main/assets/icon.png</Icon>
@@ -17,7 +18,7 @@
     Target="/app/config.toml"
     Default="/mnt/user/appdata/e-note-ion/config.toml"
     Mode="rw"
-    Description="Required. Path to your config.toml on the host. Copy config.example.toml from the repo, fill in your API keys and settings, and point this path at the result. Display model (note/flagship), public mode, and enabled contrib content are all set in config.toml under [scheduler]."
+    Description="Before installing, create config.toml as a file on the host. Copy https://github.com/JasonPuglisi/e-note-ion/blob/main/config.example.toml and fill in your settings. If Unraid already created an empty folder named config.toml, delete the empty folder first."
     Type="Path"
     Display="always"
     Required="true"
@@ -28,7 +29,7 @@
     Target="/app/content/user"
     Default="/mnt/user/appdata/e-note-ion/content"
     Mode="rw"
-    Description="Optional. Path to a directory of personal content JSON files on the host. Files placed here are always loaded automatically. Leave blank if you only want to use bundled contrib content."
+    Description="Optional. Leave blank to use /mnt/user/appdata/e-note-ion/content. Add personal JSON files here. If content_enabled is set, only enabled content loads."
     Type="Path"
     Display="always"
     Required="false"
@@ -39,7 +40,7 @@
     Target="/app/data"
     Default="/mnt/user/appdata/e-note-ion/data"
     Mode="rw"
-    Description="Optional. Path on the host for persistent runtime state: the integration health event log behind the /health endpoint (a rolling 7 days), and the deadline of a pending delayed wake (quiet mode wake with a delay). Leave blank for the default: an anonymous volume that Unraid recreates on container update, so health history starts fresh and any armed delayed wake is lost after each update. Set a path if you want that state to carry across updates."
+    Description="Optional. Leave blank to use /mnt/user/appdata/e-note-ion/data. The scheduler saves the health event log and any pending delayed wake in this folder across updates."
     Type="Path"
     Display="advanced"
     Required="false"
